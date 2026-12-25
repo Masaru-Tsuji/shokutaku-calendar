@@ -1,0 +1,30 @@
+# 置き場所： .github/workflows/gomi.yml
+# 週2回（火・金の朝6時すぎ）、彦根市のページを見て、ごみの収集日を gomi.json に保存します。
+name: ごみの日を読み取る
+on:
+  schedule:
+    - cron: '23 21 * * 1,4'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: gomi
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: 準備
+        run: |
+          python3 -m venv /tmp/v
+          /tmp/v/bin/pip install --quiet pymupdf numpy pillow
+      - name: 市のページとカレンダーを読む
+        run: /tmp/v/bin/python gomi.py
+      - name: 結果を保存
+        if: always()
+        run: |
+          [ -f gomi.json ] || exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add gomi.json
+          git diff --cached --quiet || { git commit -m "ごみの日を確認"; git push; }
