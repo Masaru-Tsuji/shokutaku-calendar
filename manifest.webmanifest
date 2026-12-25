@@ -1,0 +1,12 @@
+{
+  "name": "食卓カレンダー",
+  "short_name": "食卓カレンダー",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b5d43",
+  "theme_color": "#0b5d43",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }]
+}
